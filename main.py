@@ -1,19 +1,20 @@
 # VARIABLES
-questions = ["Washington D.C. is a capital of the U.S.A",
-             "Real Madrid is a football club of the U.S.A",
-             "Napier is in New Zealand's North Island",
-             "Auckland is New Zealand's Capital City"]
+questions_list = ["Washington D.C. is a capital of the U.S.A",
+                  "Real Madrid is a football club of the U.S.A",
+                  "Napier is in New Zealand's North Island",
+                  "Auckland is New Zealand's Capital City",
+                  "Mr Beast is NOT Jimmy Donaldson"]
 
-answers = [True, False, True, False]
+answers = [True, False, True, False, False]
 current_question = 0
 
 score = 0
 
 
 # FUNCTIONS
-def display_question(question):
+def display_question(current_question):
     # Display the question and the options
-    print(question)
+    print(current_question)
     print("1. True")
     print("2. False")
 
@@ -57,16 +58,21 @@ def check_answer(answer, current_score):
 
 # MAIN
 if __name__ == '__main__':
-    # runs for every item in the questions list
-    for question in range(len(questions)):
+    # checks if the questions_list and answers number match
+    if len(questions_list) != len(answers):
+        print("Error 101 - Developer Notice: questions_list and answers dont match")
+        exit()
+
+    # runs for every item in the questions_list list
+    for question in range(len(questions_list)):
         print("")
         current_question = question + 1  # tracks which question we are on
 
         print(f"Question {(question + 1)}")
 
-        display_question(questions[question]) # display questions and options
+        display_question(questions_list[question])  # display questions_list and options
         score = (check_answer(get_valid_input(), score))  # updates the score of the player based on the returned value
 
         print(f"Score: {score}/{question + 1}")
 
-    print(f"Final Score: {score}/{len(questions)}")
+    print(f"Final Score: {score}/{len(questions_list)}")
