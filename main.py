@@ -12,6 +12,8 @@ def display_question(question):
     print(question)
     print("1. True")
     print("2. False")
+
+def get_valid_input():
     while True:
         try:
             answer = int(input("Answer: "))
@@ -19,20 +21,21 @@ def display_question(question):
                 print("Please enter either 1 or 2")
             else:
                 if answer == 1:
-                    answer = True
+                    return True
                 elif answer == 2:
-                    answer = False
-                else:
-                    return "Error 404 - Please contant support"
-
-                if answer == answers[current_question - 1]:
-                    return "CORRECT"
-                elif answer != answers[current_question - 1]:
-                    return "WRONG"
+                    return False
                 else:
                     return "Error 404 - Please contant support"
         except ValueError:
             print("Please enter a number either 1 for True or 2 for False")
+
+def check_answer(answer):
+    if answer == answers[current_question - 1]:
+        return "CORRECT"
+    elif answer != answers[current_question - 1]:
+        return "WRONG"
+    else:
+        return "Error 404 - Please contant support"
 
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
@@ -40,4 +43,5 @@ if __name__ == '__main__':
         print("")
         current_question = question + 1
         print(f"Question {(question + 1)}")
-        print(display_question(questions[question]))
+        display_question(questions[question])
+        print(check_answer(get_valid_input()))
