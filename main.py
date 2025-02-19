@@ -9,6 +9,7 @@ current_question = 0
 
 score = 0
 
+
 # FUNCTIONS
 def display_question(question):
     # Display the question and the options
@@ -41,12 +42,15 @@ def get_valid_input():
 def check_answer(answer, current_score):
     # checks if the answer matches the correct answers listed in a list
     if answer == answers[current_question - 1]:
+        # returns the new current score of the User
         current_score += 1
         print("CORRECT")
         return current_score
+
     elif answer != answers[current_question - 1]:
         print("WRONG")
         return current_score
+
     else:
         return "Error 404 - Please contact support"
 
@@ -60,7 +64,9 @@ if __name__ == '__main__':
 
         print(f"Question {(question + 1)}")
 
-        display_question(questions[question])
-        score = (check_answer(get_valid_input(), score))
+        display_question(questions[question]) # display questions and options
+        score = (check_answer(get_valid_input(), score))  # updates the score of the player based on the returned value
 
         print(f"Score: {score}/{question + 1}")
+
+    print(f"Final Score: {score}/{len(questions)}")
