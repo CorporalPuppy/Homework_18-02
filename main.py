@@ -7,6 +7,7 @@ questions = ["Washington D.C. is a capital of the U.S.A",
 answers = [True, False, True, False]
 current_question = 0
 
+score = 0
 
 # FUNCTIONS
 def display_question(question):
@@ -37,12 +38,15 @@ def get_valid_input():
             print("Please enter a number either 1 for True or 2 for False")
 
 
-def check_answer(answer):
+def check_answer(answer, current_score):
     # checks if the answer matches the correct answers listed in a list
     if answer == answers[current_question - 1]:
-        return "CORRECT"
+        current_score += 1
+        print("CORRECT")
+        return current_score
     elif answer != answers[current_question - 1]:
-        return "WRONG"
+        print("WRONG")
+        return current_score
     else:
         return "Error 404 - Please contact support"
 
@@ -57,4 +61,6 @@ if __name__ == '__main__':
         print(f"Question {(question + 1)}")
 
         display_question(questions[question])
-        print(check_answer(get_valid_input()))
+        score = (check_answer(get_valid_input(), score))
+
+        print(f"Score: {score}/{question + 1}")
